@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archit - Aspiring Full Stack Developer</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        /* Navbar */
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hero Avatar */
+        .avatar {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+        }
+        
+        .avatar::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            filter: blur(20px);
+            opacity: 0.7;
+            z-index: -1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        /* Typing Animation */
+        .typing-text::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #3b82f6;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 2px solid #3b82f6;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Skill Badge */
+        .skill-badge {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 8px;
+        }
+        
+        .skill-badge:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Project Card */
+        .project-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Form */
+        .form-input {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            color: #e2e8f0;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(30, 41, 59, 0.7);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .form-input::placeholder {
+            color: #64748b;
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+        
+        /* Social Icons */
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: #3b82f6;
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .avatar {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="text-2xl font-bold gradient-text">Archit</div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-blue-400 transition">Home</a>
+                <a href="#about" class="hover:text-blue-400 transition">About</a>
+                <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+                <a href="#projects" class="hover:text-blue-400 transition">Projects</a>
+                <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu md:hidden mt-4" id="mobile-menu">
+            <div class="flex flex-col space-y-4 px-4 py-4 glass rounded-lg">
+                <a href="#home" class="hover:text-blue-400 transition">Home</a>
+                <a href="#about" class="hover:text-blue-400 transition">About</a>
+                <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+                <a href="#projects" class="hover:text-blue-400 transition">Projects</a>
+                <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="avatar mx-auto mb-8">A</div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Hi, I'm <span class="gradient-text">Archit</span></h1>
+            <p class="text-2xl md:text-3xl mb-8 typing-text" id="typing-text">Aspiring Full Stack Developer</p>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Passionate about building web applications and solving coding challenges. Currently learning and growing every day.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#projects" class="btn-primary">View My Work</a>
+                <a href="#contact" class="btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Me Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title gradient-text">About Me</h2>
+                <p class="text-gray-400 mt-4">Get to know me better</p>
+            </div>
+            
+            <div class="glass rounded-3xl p-8 md:p-12 reveal">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-6 gradient-text">Who Am I?</h3>
+                        <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                            I am a B.Tech student who is learning Full Stack Web Development. I have basic knowledge of C, C++, and Java programming. I am also learning Data Structures and Algorithms. I enjoy building small projects and improving my coding skills every day.
+                        </p>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            My goal is to become a proficient Full Stack Developer and contribute to exciting projects that make a difference. I'm constantly learning new technologies and expanding my skill set.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-graduation-cap text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg">Education</h4>
+                                    <p class="text-gray-400">B.Tech Student</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-code text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg">Focus</h4>
+                                    <p class="text-gray-400">Full Stack Development</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-pink-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-rocket text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg">Goal</h4>
+                                    <p class="text-gray-400">Mastering DSA & Web Dev</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title gradient-text">Skills</h2>
+                <p class="text-gray-400 mt-4">Technologies I work with</p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Programming Languages -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="w-2 h-8 bg-blue-500 rounded mr-4"></span>
+                        Programming Languages
+                    </h3>
+                    <div class="flex flex-wrap">
+                        <div class="skill-badge">
+                            <i class="fas fa-code text-blue-400 mr-2"></i>
+                            C
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fas fa-code text-purple-400 mr-2"></i>
+                            C++
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fab fa-java text-red-400 mr-2"></i>
+                            Java (Basic)
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Web Development -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="w-2 h-8 bg-purple-500 rounded mr-4"></span>
+                        Web Development
+                    </h3>
+                    <div class="flex flex-wrap">
+                        <div class="skill-badge">
+                            <i class="fab fa-html5 text-orange-400 mr-2"></i>
+                            HTML
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fab fa-css3-alt text-blue-400 mr-2"></i>
+                            CSS
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fab fa-js text-yellow-400 mr-2"></i>
+                            JavaScript
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fas fa-wind text-cyan-400 mr-2"></i>
+                            Tailwind CSS (Basic)
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Skills -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="w-2 h-8 bg-pink-500 rounded mr-4"></span>
+                        Other Skills
+                    </h3>
+                    <div class="flex flex-wrap">
+                        <div class="skill-badge">
+                            <i class="fas fa-project-diagram text-green-400 mr-2"></i>
+                            Data Structures (Learning)
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fas fa-brain text-purple-400 mr-2"></i>
+                            Algorithms (Learning)
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+                            Problem Solving
+                        </div>
+                        <div class="skill-badge">
+                            <i class="fab fa-git-alt text-orange-400 mr-2"></i>
+                            Git & GitHub (Basic)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title gradient-text">Projects</h2>
+                <p class="text-gray-400 mt-4">Things I've built</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Weather App -->
+                <div class="reveal">
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-cloud-sun text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Weather App</h3>
+                        <p class="text-gray-400 mb-6">
+                            A weather application that shows real-time weather information using an API. Built with HTML, CSS, and JavaScript.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm">API</span>
+                            <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-sm">HTML/CSS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calculator -->
+                <div class="reveal">
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-calculator text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Calculator</h3>
+                        <p class="text-gray-400 mb-6">
+                            A simple calculator that performs basic arithmetic operations using JavaScript. Clean UI with responsive design.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm">HTML</span>
+                            <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-sm">CSS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DSA Practice -->
+                <div class="reveal">
+                    <div class="project-card">
+                        <div class="project-icon">
+                            <i class="fas fa-code-branch text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">DSA Practice</h3>
+                        <p class="text-gray-400 mb-6">
+                            Currently solving Data Structures and Algorithms problems to improve problem-solving skills. Practicing daily.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">C++</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm">DSA</span>
+                            <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-sm">Algorithms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resume Download -->
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="btn-primary inline-flex items-center" onclick="alert('Resume download link not yet configured. Please add your resume link here.'); return false;">
+                    <i class="fas fa-download mr-2"></i>
+                    Download Resume
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="section-title gradient-text">Get In Touch</h2>
+                <p class="text-gray-400 mt-4">Let's work together</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="reveal">
+                    <h3 class="text-3xl font-bold mb-8">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-blue-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">Email</p>
+                                <a href="mailto:architsv027@gmail.com" class="text-lg hover:text-blue-400 transition">
+                                    architsv027@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-phone text-purple-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">Phone</p>
+                                <a href="tel:9651248940" class="text-lg hover:text-blue-400 transition">
+                                    9651248940
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-pink-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">Location</p>
+                                <p class="text-lg">India</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <h4 class="text-xl font-semibold mb-4">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="social-icon" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-icon" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="mailto:architsv027@gmail.com" class="social-icon" title="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="reveal">
+                    <form class="space-y-6" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Your Name</label>
+                            <input type="text" required class="form-input" placeholder="John Doe">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Your Email</label>
+                            <input type="email" required class="form-input" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Subject</label>
+                            <input type="text" required class="form-input" placeholder="Project Collaboration">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="5" required class="form-input" placeholder="Your message here..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-400">© 2024 Archit. All rights reserved.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="mailto:architsv027@gmail.com" class="text-gray-400 hover:text-blue-400 transition">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <p class="text-sm text-gray-500">Built with ❤️ using HTML, CSS & JavaScript</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Typing animation
+        const typingText = document.getElementById('typing-text');
+        const text = 'Aspiring Full Stack Developer';
+        let index = 0;
+        
+        function type() {
+            if (index < text.length) {
+                typingText.textContent = text.slice(0, index + 1);
+                index++;
+                setTimeout(type, 100);
+            }
+        }
+        
+        // Start typing animation when page loads
+        window.addEventListener('load', () => {
+            typingText.textContent = '';
+            setTimeout(type, 1000);
+        });
+        
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
+        
+        // Form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! This is a demo form. In a real implementation, this would send your message to Archit.');
+            event.target.reset();
+            return false;
+        }
+        
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
